@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-gray-900 antialiased;
+  }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .page-header {
+    @apply px-6 py-4 border-b border-gray-100 bg-white flex items-center justify-between;
+  }
+  .page-title {
+    @apply text-base font-semibold text-gray-900;
+  }
+  .page-body {
+    @apply p-6;
+  }
+  .card {
+    @apply bg-white border border-gray-100 rounded-xl p-4;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-teal   { @apply bg-emerald-50 text-emerald-700; }
+  .badge-blue   { @apply bg-blue-50 text-blue-700; }
+  .badge-amber  { @apply bg-amber-50 text-amber-700; }
+  .badge-gray   { @apply bg-gray-100 text-gray-600; }
+  .badge-purple { @apply bg-purple-50 text-purple-700; }
+  .badge-red    { @apply bg-red-50 text-red-700; }
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium cursor-pointer transition-colors hover:bg-gray-50;
+  }
+  .btn-primary {
+    @apply bg-brand-500 text-white border-brand-500 hover:bg-brand-600;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-brand-500 bg-white;
+  }
+  .select {
+    @apply w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-brand-500 bg-white;
+  }
+  .stat-card {
+    @apply card text-center;
+  }
+  .stat-value {
+    @apply text-2xl font-semibold text-gray-900;
+  }
+  .stat-label {
+    @apply text-xs text-gray-400 mt-1;
+  }
+  .progress-bar {
+    @apply h-2 rounded-full bg-gray-100 overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full bg-brand-500 transition-all duration-500;
+  }
+  .tag {
+    @apply inline-block px-2.5 py-0.5 rounded-full text-xs bg-gray-100 text-gray-600 border border-gray-200;
+  }
+  .section-label {
+    @apply text-xs font-medium text-gray-400 uppercase tracking-wider mb-3;
+  }
+  .status-pill-applied   { @apply badge badge-blue; }
+  .status-pill-interview { @apply badge badge-teal; }
+  .status-pill-offer     { @apply badge bg-emerald-100 text-emerald-800; }
+  .status-pill-rejected  { @apply badge badge-red; }
+  .status-pill-saved     { @apply badge badge-purple; }
+  .status-pill-screening { @apply badge badge-amber; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 2px; }
+
+/* Chat typing dots */
+.typing-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #9ca3af;
+  animation: bounce-dot 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: .2s; }
+.typing-dot:nth-child(3) { animation-delay: .4s; }
+@keyframes bounce-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
